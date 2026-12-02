@@ -45,6 +45,9 @@ function main(): void {
   if (!text.trim()) {
     throw new Error("entry must not be only white space");
   }
+  if (text.includes("\n") || text.includes("\r")) {
+    throw new Error("entry must be a single line");
+  }
   const outDir = process.env.OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   // Write exactly the line, with no trailing newline, so the gate
